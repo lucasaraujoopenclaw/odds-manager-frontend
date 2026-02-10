@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Custom CSS variables for theming */
+:root {
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-900: #1e3a8a;
+  
+  --success-50: #f0fdf4;
+  --success-500: #22c55e;
+  --success-600: #16a34a;
+  
+  --danger-50: #fef2f2;
+  --danger-500: #ef4444;
+  --danger-600: #dc2626;
+  
+  --warning-50: #fffbeb;
+  --warning-500: #f59e0b;
+  --warning-600: #d97706;
+  
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-900: #111827;
+  --gray-950: #030712;
+}
+
+/* Dark theme overrides */
+.dark {
+  color-scheme: dark;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+/* Custom selection color */
+::selection {
+  @apply bg-blue-500/25 text-white;
+}
+
+/* Focus ring styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-950;
+}
+
+/* Animations */
+@keyframes pulse-green {
+  0%, 100% {
+    @apply bg-green-500/20;
+  }
+  50% {
+    @apply bg-green-500/40;
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    @apply bg-red-500/20;
+  }
+  50% {
+    @apply bg-red-500/40;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 1s ease-in-out 3;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1s ease-in-out 3;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-gray-200 dark:bg-gray-800 animate-pulse rounded;
+}
+
+/* Bet slip animations */
+.bet-slip-enter {
+  @apply opacity-0 transform translate-x-full;
+}
+
+.bet-slip-enter-active {
+  @apply opacity-100 transform translate-x-0 transition-all duration-300 ease-out;
+}
+
+.bet-slip-exit {
+  @apply opacity-100 transform translate-x-0;
+}
+
+.bet-slip-exit-active {
+  @apply opacity-0 transform translate-x-full transition-all duration-300 ease-in;
+}
+
+/* Toast notifications */
+.toast-enter {
+  @apply opacity-0 transform translate-y-2;
+}
+
+.toast-enter-active {
+  @apply opacity-100 transform translate-y-0 transition-all duration-300 ease-out;
+}
+
+.toast-exit {
+  @apply opacity-100 transform translate-y-0;
+}
+
+.toast-exit-active {
+  @apply opacity-0 transform -translate-y-2 transition-all duration-300 ease-in;
+}
+
+/* Odds change flash */
+.odds-up {
+  @apply animate-pulse-green;
+}
+
+.odds-down {
+  @apply animate-pulse-red;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    @apply border-2 border-white;
+  }
+}
